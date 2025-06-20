@@ -71,22 +71,20 @@ export default function Header({ siteTitles = "", menuItems = [] }) {
                     />
                   </svg>
                 ) : (
-                  <Link href="/">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="size-5"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M4 6h16M4 12h16M4 18h16"
-                      />
-                    </svg>
-                  </Link>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="size-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M4 6h16M4 12h16M4 18h16"
+                    />
+                  </svg>
                 )}
               </div>
             </button>
@@ -99,6 +97,9 @@ export default function Header({ siteTitles = "", menuItems = [] }) {
             {menuItems.map((item, index) => (
               <li key={item.href}>
                 <Link
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                  }}
                   href={item.href}
                   className={`transition hover:text-[#EB86C0] ${
                     pathname === item.href
