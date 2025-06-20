@@ -7,7 +7,7 @@ export default function Header({ siteTitles = "", menuItems = [] }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
   return (
-    <header className="bg-white max-w-[1200px] mx-auto">
+    <header className="bg-white mx-auto top-0 sticky py-[10px] ">
       <div className="mx-auto flex h-16 max-w-screen-xl items-center gap-8 px-4 sm:px-6 lg:px-8">
         <Link className="block text-teal-600" href="/">
           <span className="sr-only">Home</span>
@@ -26,7 +26,7 @@ export default function Header({ siteTitles = "", menuItems = [] }) {
 
         <div className="flex flex-1 items-center justify-end ">
           <nav aria-label="Global" className="hidden md:block">
-            <ul className="flex items-center gap-6 text-sm">
+            <ul className="flex items-center gap-6 text-[14px]">
               {menuItems.map((item, index) => (
                 <li key={index}>
                   <Link
@@ -37,11 +37,11 @@ export default function Header({ siteTitles = "", menuItems = [] }) {
                         : "text-gray-700"
                     } ${
                       index === menuItems.length - 1
-                        ? "bg-teal-600 text-white py-[10px] px-[20px] rounded-xl"
+                        ? "bg-teal-600 text-white py-[15px] px-[20px] rounded-sm hover:text-white"
                         : ""
                     }`}
                   >
-                    {item.label}
+                    {item.label.toUpperCase()}
                   </Link>
                 </li>
               ))}
@@ -96,7 +96,7 @@ export default function Header({ siteTitles = "", menuItems = [] }) {
       {isMenuOpen && (
         <nav className="md:hidden bg-white border-t w-full block">
           <ul className="px-4 py-4 space-y-2 text-sm shadow-xl">
-            {menuItems.map((item) => (
+            {menuItems.map((item, index) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -104,9 +104,13 @@ export default function Header({ siteTitles = "", menuItems = [] }) {
                     pathname === item.href
                       ? "font-bold text-teal-600"
                       : "text-gray-700"
+                  } ${
+                    index === menuItems.length - 1
+                      ? "bg-teal-600 text-white p-[10px] rounded-sm inline-block"
+                      : ""
                   }`}
                 >
-                  {item.label}
+                  {item.label.toUpperCase()}
                 </Link>
               </li>
             ))}

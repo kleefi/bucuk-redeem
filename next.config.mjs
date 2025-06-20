@@ -5,6 +5,9 @@ const nextConfig = {
       "cdn.jsdelivr.net",
       "avatars.githubusercontent.com",
       "images.unsplash.com",
+      "upload.wikimedia.org",
+      "tokobirdie.com",
+      "asset-about.blibli.com",
     ],
   },
 };

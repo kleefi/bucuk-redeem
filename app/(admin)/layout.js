@@ -1,4 +1,5 @@
 import "../globals.css";
+import { Poppins, Montserrat } from "next/font/google";
 import Header from "@/components/admin/Header";
 import Footer from "@/components/admin/Footer";
 

@@ -1,7 +1,25 @@
+import Card from "@/components/common/public/Card";
+import Hero from "@/components/public/Hero";
 export const metadata = {
   title: "Contact - Campaign Lorem",
   description: "lorem ipsum ",
 };
 export default function Contact() {
-  return <h1>Halaman kontak</h1>;
+  return (
+    <div className=" mx-auto">
+      <Hero
+        heading="Campaign Berhadiah"
+        subHeading="Contact"
+        desc="Hubungi kami melalui form atau melalui sosial media resmi kami untuk pertanyaan lebih lanjut"
+        imgHero="people.png"
+      />
+      <Card
+        title="Hubungi Kami"
+        subTitle="Isi form untuk menanyakan lebih lanjut terkait program maupun produk"
+        className="max-w-[1200px] mx-auto rounded-[20px]"
+      >
+        <h2>Ini nanti form</h2>
+      </Card>
+    </div>
+  );
 }

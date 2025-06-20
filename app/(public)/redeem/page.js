@@ -1,3 +1,25 @@
+import Card from "@/components/common/public/Card";
+import Hero from "@/components/public/Hero";
+export const metadata = {
+  title: "Redeem - Campaign Lorem",
+  description: "lorem ipsum ",
+};
 export default function Redeem() {
-  return <h1>Halaman redeem kode disini</h1>;
+  return (
+    <div className=" mx-auto">
+      <Hero
+        heading="Campaign Berhadiah"
+        subHeading="Redeem Kode"
+        desc="Isi data-data yang diperlukan untuk mengikuti program ini. Semoga beruntung!"
+        imgHero="people.png"
+      />
+      <Card
+        title="Redeem Kode"
+        subTitle="Isi data dengan benar untuk memastikan untuk mengikuti program dengan benar"
+        className="max-w-[1200px] mx-auto rounded-[20px]"
+      >
+        <h2>Ini nanti form</h2>
+      </Card>
+    </div>
+  );
 }
