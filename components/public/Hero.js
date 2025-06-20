@@ -12,7 +12,7 @@ export default function Hero({
   imgHero,
 }) {
   return (
-    <div className="max-w-[1200px] mx-auto grid lg:grid-cols-[60%_40%] grid-cols-1 items-center h-screen p-5 lg:p-0">
+    <div className="max-w-[1200px] mx-auto grid lg:grid-cols-[60%_40%] grid-cols-1 items-center lg:h-screen h-auto px-5 pb-0 lg:p-0">
       <div className="flex flex-col justify-center h-full">
         {subHeading && (
           <h2 className="text-[30px] font-bold text-[#EB86C0] pb-0 font-montserrat">
@@ -42,7 +42,7 @@ export default function Hero({
         </div>
       </div>
 
-      <div className="flex items-center justify-center h-full">
+      <div className="flex lg:items-center items-end justify-center h-full">
         <Image
           src={`/assets/images/${imgHero}`}
           alt={imgHero || "Hero Image"}

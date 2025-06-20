@@ -23,7 +23,7 @@ export default function RedeemStep({ imgHero }) {
             <h3 className="font-montserrat text-[24px] lg:text-[30px] font-bold text-[#090408]">
               Beli produk
             </h3>
-            <p className="font-poppins text-[18px] text-[#ABA4AB]">
+            <p className="font-poppins text-[14px] lg:text-[18px] text-[#ABA4AB]">
               Beli produk di online maupun offline store
             </p>
           </div>
@@ -34,7 +34,7 @@ export default function RedeemStep({ imgHero }) {
             <h3 className="font-montserrat text-[24px] lg:text-[30px] font-bold text-[#090408]">
               Lihat dan foto kode
             </h3>
-            <p className="font-poppins text-[18px] text-[#ABA4AB]">
+            <p className="font-poppins text-[14px] lg:text-[18px] text-[#ABA4AB]">
               Lihat kode pada kemasan produk
             </p>
           </div>
@@ -45,7 +45,7 @@ export default function RedeemStep({ imgHero }) {
             <h3 className="font-montserrat text-[24px] lg:text-[30px] font-bold text-[#090408]">
               Isi data dan kirim
             </h3>
-            <p className="font-poppins text-[18px] text-[#ABA4AB]">
+            <p className="font-poppins text-[14px] lg:text-[18px] text-[#ABA4AB]">
               Isi data yang diperlukan beserta bukti foto kode kemasan
             </p>
           </div>

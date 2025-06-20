@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Button from "./public/Button";
+import Button from "./Button";
 
 export default function Testimoni({ cta1, linkCta1, imgHero }) {
   return (
@@ -8,7 +8,7 @@ export default function Testimoni({ cta1, linkCta1, imgHero }) {
         <h2 className="font-montserrat font-bold lg:text-[40px] text-[30px] pb-[20px]">
           Kata pemenang periode <span className="text-[#EB86C0]">2024</span>
         </h2>
-        <p className="font-poppins text-[24px] text-[#ABA4AB] pb-[50px]">
+        <p className="font-poppins lg:text-[24px] text-[18px] text-[#ABA4AB] lg:pb-[50px] pb-[20px]">
           Mereka sudah memenangkan hadiah utama periode lalu, sekarang giliran
           kamu untuk jadi salah satu mereka!
         </p>
@@ -23,11 +23,11 @@ export default function Testimoni({ cta1, linkCta1, imgHero }) {
             alt={imgHero || "Hero Image"}
             width={150}
             height={150}
-            className="object-contain max-h-[90%] w-auto"
+            className="object-contain max-h-[90%] lg:w-auto w-1/2"
             priority
           />
           <div>
-            <h3 className="font-montserrat font-bold text-[#090408] text-[40px]">
+            <h3 className="font-montserrat font-bold text-[#090408] lg:text-[40px] text-[30px]">
               John Doe
             </h3>
             <p className="font-poppins text-[18px] text-[#ABA4AB]">
@@ -36,7 +36,7 @@ export default function Testimoni({ cta1, linkCta1, imgHero }) {
           </div>
         </div>
       </div>
-      <div>
+      <div className="hidden lg:block">
         <Image
           src="/assets/images/people.png"
           alt={imgHero || "Hero Image"}

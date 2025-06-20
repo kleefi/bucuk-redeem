@@ -8,12 +8,12 @@ export default function Card({
 }) {
   return (
     <div
-      className={`bg-gradient-to-r from-[#EB86C0] to-[#B772FF] p-[50px] ${className}`}
+      className={`bg-gradient-to-r from-[#EB86C0] to-[#B772FF] lg:p-[50px] p-[30px] ${className}`}
     >
       <h2 className="font-montserrat font-bold text-white text-[24px] text-center mb-[20px]">
         {title}
       </h2>
-      <p className="font-poppins text-[22px] text-white text-center mb-[50px]">
+      <p className="font-poppins lg:text-[22px] text-[18px] text-white text-center mb-[50px]">
         {subTitle}
       </p>
       <div

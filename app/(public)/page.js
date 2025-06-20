@@ -1,5 +1,5 @@
 import Card from "@/components/common/public/Card";
-import Testimoni from "@/components/common/Testimoni";
+import Testimoni from "@/components/common/public/Testimoni";
 import Hero from "@/components/public/Hero";
 import RedeemStep from "@/components/public/RedeemStep";
 import Image from "next/image";
@@ -40,7 +40,7 @@ export default function Homepage() {
             alt="uang"
             width={430}
             height={580}
-            className="object-cover max-h-[90%] w-auto rounded-[20px] mx-auto mt-[20px]"
+            className="object-cover max-h-[90%] w-[90%] lg:w-auto rounded-[20px] mx-auto mt-[20px]"
             priority
           />
           <h3 className="font-poppins text-[24px] font-bold py-[10px] text-black text-center">
@@ -56,7 +56,7 @@ export default function Homepage() {
             alt="emas"
             width={430}
             height={580}
-            className="object-cover max-h-[90%] w-auto rounded-[20px] mx-auto mt-[20px]"
+            className="object-cover max-h-[90%] w-[90%] lg:w-auto rounded-[20px] mx-auto mt-[20px]"
             priority
           />
           <h3 className="font-poppins text-[24px] font-bold py-[10px] text-black text-center">
@@ -72,7 +72,7 @@ export default function Homepage() {
             alt="uang"
             width={430}
             height={580}
-            className="object-cover max-h-[90%] w-auto rounded-[20px] mx-auto mt-[20px]"
+            className="object-cover max-h-[90%] w-[90%] lg:w-auto rounded-[20px] mx-auto mt-[20px]"
             priority
           />
           <h3 className="font-poppins text-[24px] font-bold py-[10px] text-black text-center">
@@ -88,7 +88,7 @@ export default function Homepage() {
             alt="emas"
             width={430}
             height={580}
-            className="object-cover max-h-[90%] w-auto rounded-[20px] mx-auto mt-[20px]"
+            className="object-cover max-h-[90%] w-[90%] lg:w-auto rounded-[20px] mx-auto mt-[20px]"
             priority
           />
           <h3 className="font-poppins text-[24px] font-bold py-[10px] text-black text-center">
