@@ -17,11 +17,282 @@ export default function SyaratKetentuan() {
         cta2="Lihat FAQ"
         linkCta2="faq"
       />
-      <Card title="Beli Produk">
+      <Card
+        title="Beli Produk"
+        className="bg-gradient-to-r from-[#EB86C0] to-[#B772FF] "
+      >
         <div className="w-full h-[160px] bg-[#D9D9D9] rounded-lg" />
         <div className="w-full h-[160px] bg-[#D9D9D9] rounded-lg" />
         <div className="w-full h-[160px] bg-[#D9D9D9] rounded-lg" />
         <div className="w-full h-[160px] bg-[#D9D9D9] rounded-lg" />
+      </Card>
+      <Card
+        title="Syarat & Ketentuan Program"
+        className="max-w-[1200px] mx-auto rounded-[20px] mt-[65px] border border-[#444444]"
+        titleColor="text-[#444444]"
+        grid4="1"
+      >
+        <div className="space-y-4">
+          <details
+            className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden"
+            open
+          >
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900">
+              <h2 className="text-lg font-medium">1. Penyelenggara</h2>
+              <svg
+                className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </summary>
+            <p className="pt-4 text-gray-900">
+              Program ini diselenggarakan oleh [Nama Brand/Perusahaan],
+              selanjutnya disebut "Penyelenggara".
+            </p>
+          </details>
+
+          <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900">
+              <h2 className="text-lg font-medium">2. Periode Program</h2>
+              <svg
+                className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </summary>
+            <p className="pt-4 text-gray-900">
+              Program #KodeBerhadiah berlangsung mulai tanggal{" "}
+              <strong>1 Juli 2025 hingga 31 Agustus 2025</strong>. Kode hanya
+              dapat diredeem selama periode ini.
+            </p>
+          </details>
+
+          <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900">
+              <h2 className="text-lg font-medium">3. Kriteria Peserta</h2>
+              <svg
+                className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </summary>
+            <p className="pt-4 text-gray-900">
+              - Warga Negara Indonesia (WNI) berusia minimal 17 tahun.
+              <br />
+              - Berdomisili di wilayah Indonesia.
+              <br />- Tidak berlaku bagi karyawan penyelenggara, agensi, dan
+              pihak terkait lainnya.
+            </p>
+          </details>
+
+          <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900">
+              <h2 className="text-lg font-medium">4. Cara Mengikuti Program</h2>
+              <svg
+                className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </summary>
+            <p className="pt-4 text-gray-900">
+              - Beli produk berlogo promo #KodeBerhadiah.
+              <br />
+              - Temukan kode unik di dalam kemasan.
+              <br />
+              - Kunjungi website resmi dan isi form redeem dengan:
+              <br />
+              &nbsp;&nbsp;• Data diri
+              <br />
+              &nbsp;&nbsp;• Kode unik
+              <br />
+              &nbsp;&nbsp;• Foto bukti dari kemasan
+            </p>
+          </details>
+
+          <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900">
+              <h2 className="text-lg font-medium">5. Ketentuan Kode & Bukti</h2>
+              <svg
+                className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </summary>
+            <p className="pt-4 text-gray-900">
+              - Kode harus asli dan belum pernah digunakan.
+              <br />
+              - Foto bukti harus jelas dan terbaca.
+              <br />- 1 orang hanya bisa klaim maksimal 1 kode per hari.
+            </p>
+          </details>
+
+          <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900">
+              <h2 className="text-lg font-medium">6. Validasi dan Seleksi</h2>
+              <svg
+                className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </summary>
+            <p className="pt-4 text-gray-900">
+              Kode dan bukti akan divalidasi oleh tim penyelenggara. Klaim yang
+              mencurigakan atau tidak sesuai berhak ditolak.
+            </p>
+          </details>
+
+          <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900">
+              <h2 className="text-lg font-medium">7. Hadiah & Pajak</h2>
+              <svg
+                className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </summary>
+            <p className="pt-4 text-gray-900">
+              Hadiah tidak dapat diuangkan atau ditukar. Pajak hadiah (jika ada)
+              ditanggung oleh pemenang sesuai peraturan yang berlaku.
+            </p>
+          </details>
+
+          <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900">
+              <h2 className="text-lg font-medium">8. Pengumuman Pemenang</h2>
+              <svg
+                className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </summary>
+            <p className="pt-4 text-gray-900">
+              Pengumuman dilakukan berkala melalui website dan sosial media
+              resmi. Pemenang akan dihubungi via kontak yang didaftarkan.
+            </p>
+          </details>
+
+          <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900">
+              <h2 className="text-lg font-medium">9. Privasi Data</h2>
+              <svg
+                className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </summary>
+            <p className="pt-4 text-gray-900">
+              Data kamu akan digunakan hanya untuk keperluan validasi dan
+              pengiriman hadiah. Kami tidak akan membagikan data ke pihak
+              ketiga.
+            </p>
+          </details>
+
+          <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900">
+              <h2 className="text-lg font-medium">10. Lain-lain</h2>
+              <svg
+                className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </summary>
+            <p className="pt-4 text-gray-900">
+              Penyelenggara berhak mengubah syarat dan ketentuan sewaktu-waktu.
+              Dengan mengikuti program ini, peserta dianggap telah menyetujui
+              seluruh aturan yang berlaku.
+            </p>
+          </details>
+        </div>
       </Card>
     </div>
   );

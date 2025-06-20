@@ -13,11 +13,157 @@ export default function Faq() {
         desc="Cari tau tentang pertanyaan yang sering ditanyakan pada periode program undian"
         imgHero="people.png"
       />
-      <Card title="Beli Produk">
+      <Card
+        title="Beli Produk"
+        className="bg-gradient-to-r from-[#EB86C0] to-[#B772FF] "
+      >
         <div className="w-full h-[160px] bg-[#D9D9D9] rounded-lg" />
         <div className="w-full h-[160px] bg-[#D9D9D9] rounded-lg" />
         <div className="w-full h-[160px] bg-[#D9D9D9] rounded-lg" />
         <div className="w-full h-[160px] bg-[#D9D9D9] rounded-lg" />
+      </Card>
+      <Card
+        title="Frequently Asked Question"
+        className="max-w-[1200px] mx-auto rounded-[20px] mt-[65px] border border-[#444444]"
+        titleColor="text-[#444444]"
+        grid4="1"
+      >
+        <div className="space-y-4">
+          <details
+            className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden"
+            open
+          >
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900 cursor-pointer">
+              <h2 className="text-lg font-medium">
+                Bagaimana cara ikut program #KodeBerhadiah?
+              </h2>
+              <svg
+                className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </summary>
+            <p className="pt-4 text-gray-900">
+              Cukup beli produk berlogo promo, temukan kode unik dalam kemasan,
+              lalu kunjungi website ini dan masukkan kode tersebut di halaman
+              Redeem Kode. Sertakan juga data diri dan foto bukti kemasan.
+            </p>
+          </details>
+
+          <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900 cursor-pointer">
+              <h2 className="text-lg font-medium">
+                Di mana saya bisa menemukan kode unik?
+              </h2>
+              <svg
+                className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </summary>
+            <p className="pt-4 text-gray-900">
+              Kode unik terletak di dalam kemasan produk berlogo promo
+              #KodeBerhadiah, biasanya tercetak pada bagian dalam label atau
+              penutup.
+            </p>
+          </details>
+
+          <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900 cursor-pointer">
+              <h2 className="text-lg font-medium">
+                Apakah saya bisa memasukkan lebih dari satu kode?
+              </h2>
+              <svg
+                className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </summary>
+            <p className="pt-4 text-gray-900">
+              Bisa, namun maksimal 1 kode per hari per orang. Pastikan setiap
+              kode berasal dari kemasan berbeda.
+            </p>
+          </details>
+
+          <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900 cursor-pointer">
+              <h2 className="text-lg font-medium">
+                Bagaimana jika kode saya tidak bisa diredeem atau error?
+              </h2>
+              <svg
+                className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </summary>
+            <p className="pt-4 text-gray-900">
+              Pastikan kode yang kamu masukkan benar dan foto bukti jelas. Jika
+              masih gagal, hubungi kami melalui halaman Contact atau WhatsApp
+              resmi.
+            </p>
+          </details>
+
+          <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900 cursor-pointer">
+              <h2 className="text-lg font-medium">Apakah data saya aman?</h2>
+              <svg
+                className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </summary>
+            <p className="pt-4 text-gray-900">
+              Ya. Data yang kamu kirimkan hanya digunakan untuk keperluan
+              validasi dan distribusi hadiah, serta tidak akan dibagikan ke
+              pihak lain tanpa izin.
+            </p>
+          </details>
+        </div>
       </Card>
     </div>
   );

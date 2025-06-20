@@ -99,6 +99,7 @@ export default function Header({ siteTitles = "", menuItems = [] }) {
             {menuItems.map((item, index) => (
               <li key={item.href}>
                 <Link
+                  onClick={() => setIsMenuOpen(false)}
                   href={item.href}
                   className={`transition hover:text-teal-600 ${
                     pathname === item.href

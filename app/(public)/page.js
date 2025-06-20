@@ -10,7 +10,7 @@ export const metadata = {
 };
 export default function Homepage() {
   return (
-    <div className=" mx-auto">
+    <div className="mx-auto">
       <Hero
         heading="Menangkan <span class='text-[#EB86C0]'>Hadiah Menarik</span> dari Produk Favoritmu!"
         desc="Beli produk kami, temukan kode unik di dalam kemasan, lalu masukkan di
@@ -21,7 +21,10 @@ export default function Homepage() {
         linkCta2="about"
         imgHero="people.png"
       />
-      <Card title="Beli Produk" grid="2" lgGrid="4">
+      <Card
+        title="Beli Produk"
+        className="bg-gradient-to-r from-[#EB86C0] to-[#B772FF] "
+      >
         <div className="w-full h-[160px] bg-[#D9D9D9] rounded-lg" />
         <div className="w-full h-[160px] bg-[#D9D9D9] rounded-lg" />
         <div className="w-full h-[160px] bg-[#D9D9D9] rounded-lg" />
@@ -31,8 +34,7 @@ export default function Homepage() {
       <Card
         title="Hadiah Menarik Menanti Kamu"
         subTitle="Uang tunai, emas Antam, hadiah produk langsung siap menanti kamu!"
-        grid="1"
-        lgGrid="3"
+        className="bg-gradient-to-r from-[#EB86C0] to-[#B772FF] "
       >
         <div className="w-auto h-[360px] bg-white rounded-lg lg:px-[20px] px-0">
           <Image

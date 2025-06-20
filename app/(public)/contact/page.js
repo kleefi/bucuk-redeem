@@ -16,7 +16,7 @@ export default function Contact() {
       <Card
         title="Hubungi Kami"
         subTitle="Isi form untuk menanyakan lebih lanjut terkait program maupun produk"
-        className="max-w-[1200px] mx-auto rounded-[20px]"
+        className="max-w-[1200px] mx-auto rounded-[20px] bg-gradient-to-r from-[#EB86C0] to-[#B772FF] "
       >
         <h2>Ini nanti form</h2>
       </Card>

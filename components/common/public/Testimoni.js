@@ -27,7 +27,7 @@ export default function Testimoni({ cta1, linkCta1, imgHero }) {
             priority
           />
           <div>
-            <h3 className="font-montserrat font-bold text-[#090408] lg:text-[40px] text-[30px]">
+            <h3 className="font-montserrat font-bold text-[#090408] text-[30px]">
               John Doe
             </h3>
             <p className="font-poppins text-[18px] text-[#ABA4AB]">

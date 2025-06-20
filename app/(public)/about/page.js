@@ -14,7 +14,10 @@ export default function About({ cta1, linkCta1 }) {
         desc="#KodeBerhadiah adalah program loyalitas dari Acme Corp sebagai bentuk apresiasi untuk kamu, para pelanggan setia kami."
         imgHero="people.png"
       />
-      <Card title="Beli Produk">
+      <Card
+        title="Beli Produk"
+        className="bg-gradient-to-r from-[#EB86C0] to-[#B772FF] "
+      >
         <div className="w-full h-[160px] bg-[#D9D9D9] rounded-lg" />
         <div className="w-full h-[160px] bg-[#D9D9D9] rounded-lg" />
         <div className="w-full h-[160px] bg-[#D9D9D9] rounded-lg" />
