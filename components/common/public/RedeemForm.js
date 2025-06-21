@@ -1,6 +1,139 @@
+"use client";
+import { postParticipant } from "@/lib/api/participants";
+import toast from "react-hot-toast";
+import {
+  fetchProvinsi,
+  fetchKabupaten,
+  fetchKecamatan,
+} from "@/lib/api/wilayah";
+import React, { useEffect, useState } from "react";
+
 export default function RedeemForm() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const [provinsiList, setProvinsiList] = useState([]);
+  const [kabupatenList, setKabupatenList] = useState([]);
+  const [kecamatanList, setKecamatanList] = useState([]);
+
+  const [selectedProvinsi, setSelectedProvinsi] = useState("");
+  const [selectedKabupaten, setSelectedKabupaten] = useState("");
+
+  const [imagePreview, setImagePreview] = useState(null);
+
+  useEffect(() => {
+    fetchProvinsi().then(setProvinsiList);
+  }, []);
+
+  useEffect(() => {
+    if (selectedProvinsi) {
+      fetchKabupaten(selectedProvinsi).then(setKabupatenList);
+      setKecamatanList([]); // reset kecamatan
+    }
+  }, [selectedProvinsi]);
+
+  useEffect(() => {
+    if (selectedProvinsi && selectedKabupaten) {
+      fetchKecamatan(selectedProvinsi, selectedKabupaten).then(
+        setKecamatanList
+      );
+    }
+  }, [selectedKabupaten]);
+
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImagePreview(reader.result);
+      };
+      reader.readAsDataURL(file);
+    } else {
+      setImagePreview(null);
+    }
+  };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+    if (formData.get("website") !== "") {
+      toast.error("Terdeteksi spam.");
+      return;
+    }
+
+    const fullname = formData.get("fullname")?.trim();
+    const provinsi = formData.get("provinsi")?.trim();
+    const kota = formData.get("kota")?.trim();
+    const kecamatan = formData.get("kecamatan")?.trim();
+    const email = formData.get("email")?.trim();
+    const phone = formData.get("phone")?.replace(/\D/g, "");
+    const source = formData.get("source")?.trim();
+    const kode_unik = formData.get("kode_unik")?.trim();
+    const foto_kode_unik = formData.get("foto_kode_unik");
+    const setuju = formData.get("setuju_syarat");
+
+    if (
+      !fullname ||
+      !provinsi ||
+      !kota ||
+      !kecamatan ||
+      !email ||
+      !phone ||
+      !kode_unik ||
+      !foto_kode_unik ||
+      !setuju
+    ) {
+      toast.error("Semua field wajib diisi dan harus menyetujui syarat.");
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      toast.error("Format email tidak valid.");
+      return;
+    }
+
+    if (!/^[0-9]{10,15}$/.test(phone)) {
+      toast.error("No HP harus 10-15 digit angka.");
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const { error } = await postParticipant({
+        fullname,
+        provinsi,
+        kota,
+        kecamatan,
+        kode_unik,
+        foto_kode_unik,
+        email,
+        phone,
+        source,
+      });
+      if (error) {
+        console.error(error);
+        toast.error("Gagal menyimpan data. Silakan coba lagi.");
+      } else {
+        toast.success("Kode berhasil dikirim!");
+        e.target.reset();
+        setSelectedProvinsi("");
+        setSelectedKabupaten("");
+        setKecamatanList([]);
+        setImagePreview(null);
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error("Terjadi kesalahan saat mengirim.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
-    <form>
+    <form onSubmit={handleSubmit}>
+      <input type="text" name="website" className="hidden" />
+
       <div className="mx-auto grid max-w-[75%] grid-cols-1 gap-0 lg:grid-cols-2 lg:gap-[30px]">
         <div>
           <p className="font-poppins my-[10px] text-[14px] text-white">
@@ -19,11 +152,19 @@ export default function RedeemForm() {
           <select
             className="h-[35px] w-full rounded-sm border bg-white px-[10px]"
             name="provinsi"
+            value={selectedProvinsi}
+            onChange={(e) => setSelectedProvinsi(e.target.value)}
           >
             <option value="">Pilih Provinsi</option>
+            {provinsiList.map((prov) => (
+              <option key={prov.id} value={prov.id}>
+                {prov.name}
+              </option>
+            ))}
           </select>
         </div>
       </div>
+
       <div className="mx-auto grid max-w-[75%] grid-cols-1 gap-0 lg:grid-cols-2 lg:gap-[30px]">
         <div>
           <p className="font-poppins my-[10px] text-[14px] text-white">
@@ -32,8 +173,15 @@ export default function RedeemForm() {
           <select
             className="h-[35px] w-full rounded-sm border bg-white px-[10px]"
             name="kota"
+            value={selectedKabupaten}
+            onChange={(e) => setSelectedKabupaten(e.target.value)}
           >
             <option value="">Pilih Kabupaten/Kota</option>
+            {kabupatenList.map((kab) => (
+              <option key={kab.id} value={kab.id}>
+                {kab.name}
+              </option>
+            ))}
           </select>
         </div>
         <div>
@@ -45,6 +193,11 @@ export default function RedeemForm() {
             name="kecamatan"
           >
             <option value="">Pilih Kecamatan</option>
+            {kecamatanList.map((kec) => (
+              <option key={kec.id} value={kec.id}>
+                {kec.name}
+              </option>
+            ))}
           </select>
         </div>
       </div>
@@ -67,6 +220,7 @@ export default function RedeemForm() {
           />
         </div>
       </div>
+
       <div className="mx-auto grid max-w-[75%] grid-cols-1 gap-0 lg:grid-cols-2 lg:gap-[30px]">
         <div>
           <p className="font-poppins my-[10px] text-[14px] text-white">
@@ -75,7 +229,7 @@ export default function RedeemForm() {
           <input
             className="h-[35px] w-full rounded-sm border bg-white p-[15px]"
             type="text"
-            name="unique_code"
+            name="kode_unik"
           />
         </div>
         <div>
@@ -87,9 +241,14 @@ export default function RedeemForm() {
             name="source"
           >
             <option value="">Pilih Source</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Facebook">Facebook</option>
+            <option value="Youtube">Youtube</option>
+            <option value="Lainnya">Lainnya</option>
           </select>
         </div>
       </div>
+
       <div className="mx-auto grid max-w-[75%] grid-cols-1 gap-0 lg:grid-cols-2 lg:gap-[30px]">
         <div className="items-normal flex w-full flex-col justify-center">
           <p className="my-[10px] text-[14px] text-white">Foto Kode Unik</p>
@@ -122,20 +281,24 @@ export default function RedeemForm() {
               name="foto_kode_unik"
               accept="image/*"
               className="hidden"
+              onChange={handleImageChange}
             />
           </label>
         </div>
         <div className="flex w-full flex-col items-center justify-center">
-          <div id="preview-container" className="mt-4 hidden w-full">
-            <img
-              id="image-preview"
-              src=""
-              alt="Preview"
-              className="max-h-64 w-full rounded-lg border object-contain"
-            />
-          </div>
+          {imagePreview && (
+            <div id="preview-container" className="mt-4 w-full">
+              <img
+                id="image-preview"
+                src={imagePreview}
+                alt="Preview"
+                className="max-h-64 w-full rounded-lg border object-contain"
+              />
+            </div>
+          )}
         </div>
       </div>
+
       <div className="mx-auto my-[20px] grid max-w-[75%] grid-cols-1 gap-[30px]">
         <label className="mx-auto flex items-center gap-2">
           <input
@@ -149,14 +312,15 @@ export default function RedeemForm() {
         </label>
         <button
           type="submit"
-          className="w-full cursor-pointer rounded-md bg-transparent px-4 py-2 text-black border border-black"
+          disabled={isSubmitting}
+          className={`w-full cursor-pointer rounded-md px-4 py-2 border ${
+            isSubmitting
+              ? "bg-gray-400 text-white cursor-not-allowed"
+              : "bg-transparent text-black border-black"
+          }`}
         >
-          Submit
+          {isSubmitting ? "Mengirim..." : "Submit"}
         </button>
-        <div
-          id="loading-indicator"
-          className="mt-4 hidden text-center text-gray-600"
-        ></div>
       </div>
     </form>
   );

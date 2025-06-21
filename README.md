@@ -34,7 +34,7 @@ A simple and modern web application for redeeming promo codes, built with the la
 | About       | ✅ Done        |
 | S&K (Terms) | ✅ Done        |
 | FAQ         | ✅ Done        |
-| Contact     | ⌛ Coming Soon |
+| Contact     | ✅ Done        |
 | Redeem Code | ⌛ Coming Soon |
 
 ---
