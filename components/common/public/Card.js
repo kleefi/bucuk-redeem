@@ -4,8 +4,16 @@ export default function Card({
   children,
   className = "",
   titleColor = "text-white",
-  grid4 = "4",
+  grids = 4,
 }) {
+  const gridClasses = {
+    1: "lg:grid-cols-1",
+    2: "lg:grid-cols-2",
+    3: "lg:grid-cols-3",
+    4: "lg:grid-cols-4",
+    5: "lg:grid-cols-5",
+    6: "lg:grid-cols-6",
+  };
   return (
     <div className={`lg:p-[50px] p-[30px] ${className}`}>
       <h2
@@ -17,7 +25,9 @@ export default function Card({
         {subTitle}
       </p>
       <div
-        className={`grid lg:grid-cols-${grid4} grid-cols-1 gap-[20px] max-w-[1200px] mx-auto`}
+        className={`grid ${
+          gridClasses[grids] || "lg:grid-cols-4"
+        } grid-cols-1 gap-[20px] max-w-[1200px] mx-auto`}
       >
         {children}
       </div>

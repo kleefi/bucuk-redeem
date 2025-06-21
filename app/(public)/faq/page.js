@@ -26,7 +26,7 @@ export default function Faq() {
         title="Frequently Asked Question"
         className="max-w-[1200px] mx-auto rounded-[20px] mt-[65px] border border-[#444444]"
         titleColor="text-[#444444]"
-        grid4="1"
+        grids={1}
       >
         <div className="space-y-4">
           <details

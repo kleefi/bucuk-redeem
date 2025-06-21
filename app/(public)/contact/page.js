@@ -1,4 +1,5 @@
 import Card from "@/components/common/public/Card";
+import ContactForm from "@/components/common/public/ContactForm";
 import Hero from "@/components/public/Hero";
 export const metadata = {
   title: "Contact - Campaign Lorem",
@@ -16,9 +17,10 @@ export default function Contact() {
       <Card
         title="Hubungi Kami"
         subTitle="Isi form untuk menanyakan lebih lanjut terkait program maupun produk"
-        className="max-w-[1200px] mx-auto rounded-[20px] bg-gradient-to-r from-[#EB86C0] to-[#B772FF] "
+        className="max-w-[1200px] mx-auto rounded-[20px] bg-gradient-to-r from-[#EB86C0] to-[#B772FF]"
+        grids={1}
       >
-        <h2>Ini nanti form</h2>
+        <ContactForm />
       </Card>
     </div>
   );

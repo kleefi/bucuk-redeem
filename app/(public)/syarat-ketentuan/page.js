@@ -30,14 +30,14 @@ export default function SyaratKetentuan() {
         title="Syarat & Ketentuan Program"
         className="max-w-[1200px] mx-auto rounded-[20px] mt-[65px] border border-[#444444]"
         titleColor="text-[#444444]"
-        grid4="1"
+        grids={1}
       >
         <div className="space-y-4">
           <details
             className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden"
             open
           >
-            <summary className="flex items-center justify-between gap-1.5 text-gray-900">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900 cursor-pointer">
               <h2 className="text-lg font-medium">1. Penyelenggara</h2>
               <svg
                 className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
@@ -61,7 +61,7 @@ export default function SyaratKetentuan() {
           </details>
 
           <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
-            <summary className="flex items-center justify-between gap-1.5 text-gray-900">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900 cursor-pointer">
               <h2 className="text-lg font-medium">2. Periode Program</h2>
               <svg
                 className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
@@ -86,7 +86,7 @@ export default function SyaratKetentuan() {
           </details>
 
           <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
-            <summary className="flex items-center justify-between gap-1.5 text-gray-900">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900 cursor-pointer">
               <h2 className="text-lg font-medium">3. Kriteria Peserta</h2>
               <svg
                 className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
@@ -113,7 +113,7 @@ export default function SyaratKetentuan() {
           </details>
 
           <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
-            <summary className="flex items-center justify-between gap-1.5 text-gray-900">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900 cursor-pointer">
               <h2 className="text-lg font-medium">4. Cara Mengikuti Program</h2>
               <svg
                 className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
@@ -146,7 +146,7 @@ export default function SyaratKetentuan() {
           </details>
 
           <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
-            <summary className="flex items-center justify-between gap-1.5 text-gray-900">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900 cursor-pointer">
               <h2 className="text-lg font-medium">5. Ketentuan Kode & Bukti</h2>
               <svg
                 className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
@@ -172,7 +172,7 @@ export default function SyaratKetentuan() {
           </details>
 
           <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
-            <summary className="flex items-center justify-between gap-1.5 text-gray-900">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900 cursor-pointer">
               <h2 className="text-lg font-medium">6. Validasi dan Seleksi</h2>
               <svg
                 className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
@@ -196,7 +196,7 @@ export default function SyaratKetentuan() {
           </details>
 
           <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
-            <summary className="flex items-center justify-between gap-1.5 text-gray-900">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900 cursor-pointer">
               <h2 className="text-lg font-medium">7. Hadiah & Pajak</h2>
               <svg
                 className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
@@ -220,7 +220,7 @@ export default function SyaratKetentuan() {
           </details>
 
           <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
-            <summary className="flex items-center justify-between gap-1.5 text-gray-900">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900 cursor-pointer">
               <h2 className="text-lg font-medium">8. Pengumuman Pemenang</h2>
               <svg
                 className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
@@ -244,7 +244,7 @@ export default function SyaratKetentuan() {
           </details>
 
           <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
-            <summary className="flex items-center justify-between gap-1.5 text-gray-900">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900 cursor-pointer">
               <h2 className="text-lg font-medium">9. Privasi Data</h2>
               <svg
                 className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"
@@ -269,7 +269,7 @@ export default function SyaratKetentuan() {
           </details>
 
           <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 [&_summary::-webkit-details-marker]:hidden">
-            <summary className="flex items-center justify-between gap-1.5 text-gray-900">
+            <summary className="flex items-center justify-between gap-1.5 text-gray-900 cursor-pointer">
               <h2 className="text-lg font-medium">10. Lain-lain</h2>
               <svg
                 className="size-5 shrink-0 transition-transform duration-300 group-open:-rotate-180"

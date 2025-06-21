@@ -1,4 +1,5 @@
 import Card from "@/components/common/public/Card";
+import RedeemForm from "@/components/common/public/RedeemForm";
 import Hero from "@/components/public/Hero";
 export const metadata = {
   title: "Redeem - Campaign Lorem",
@@ -16,9 +17,10 @@ export default function Redeem() {
       <Card
         title="Redeem Kode"
         subTitle="Isi data dengan benar untuk memastikan untuk mengikuti program dengan benar"
-        className="max-w-[1200px] mx-auto rounded-[20px] bg-gradient-to-r from-[#EB86C0] to-[#B772FF] "
+        className="max-w-[1200px] mx-auto rounded-[20px] bg-gradient-to-r from-[#EB86C0] to-[#B772FF]"
+        grids={1}
       >
-        <h2>Ini nanti form</h2>
+        <RedeemForm />
       </Card>
     </div>
   );
