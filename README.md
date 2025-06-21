@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🎁 Redeem Kode App
 
-## Getting Started
+**Demo:** [https://bucuk-redeem.vercel.app](https://bucuk-redeem.vercel.app)
 
-First, run the development server:
+A simple and modern web application for redeeming promo codes, built with the latest tools in the frontend ecosystem.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Tech Stack
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- **Framework:** [Next.js 15](https://nextjs.org/)
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+- **Backend as a Service:** [Supabase](https://supabase.io/)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 📦 Libraries Used
 
-To learn more about Next.js, take a look at the following resources:
+- [Zod](https://zod.dev/) — Type-safe schema validation
+- [Framer Motion](https://www.framer.com/motion/) — Animations and transitions
+- [React Hot Toast](https://react-hot-toast.com/) — Elegant toast notifications
+- [clsx](https://github.com/lukeed/clsx) — Conditional classNames utility
+- [React Simple Typewriter](https://www.npmjs.com/package/react-simple-typewriter) — Typing animations
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🧑‍💻 Features
 
-## Deploy on Vercel
+### 🌐 User Pages
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Page        | Status         |
+| ----------- | -------------- |
+| Homepage    | ✅ Done        |
+| About       | ✅ Done        |
+| S&K (Terms) | ✅ Done        |
+| FAQ         | ✅ Done        |
+| Contact     | ⌛ Coming Soon |
+| Redeem Code | ⌛ Coming Soon |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+### 🛠️ Dashboard
+
+| Module           | Status         |
+| ---------------- | -------------- |
+| Overview         | ⌛ Coming Soon |
+| Lihat Redeemer   | ⌛ Coming Soon |
+| Lihat Contact    | ⌛ Coming Soon |
+| History Pemenang | ⌛ Coming Soon |
+
+---

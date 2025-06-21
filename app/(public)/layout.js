@@ -1,4 +1,5 @@
 import "../globals.css";
+import { Toaster } from "react-hot-toast";
 import { Poppins, Montserrat } from "next/font/google";
 import Header from "@/components/common/public/Header";
 import Footer from "@/components/common/public/Footer";
@@ -32,6 +33,7 @@ export default function PublicLayout({ children }) {
       <body className={`${poppins.variable} ${montserrat.variable}`}>
         <Header menuItems={menuItems} />
         {children}
+        <Toaster position="top-center" reverseOrder={false} />
         <Footer />
       </body>
     </html>
