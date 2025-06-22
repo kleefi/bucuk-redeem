@@ -9,6 +9,9 @@ import {
 import React, { useEffect, useState } from "react";
 
 export default function RedeemForm() {
+  const [isLoadingProvinsi, setIsLoadingProvinsi] = useState(false);
+  const [isLoadingKabupaten, setIsLoadingKabupaten] = useState(false);
+  const [isLoadingKecamatan, setIsLoadingKecamatan] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [provinsiList, setProvinsiList] = useState([]);
@@ -19,7 +22,42 @@ export default function RedeemForm() {
   const [selectedKabupaten, setSelectedKabupaten] = useState("");
 
   const [imagePreview, setImagePreview] = useState(null);
+  // useEffect untuk provinsi
+  useEffect(() => {
+    setIsLoadingProvinsi(true);
+    fetchProvinsi()
+      .then(setProvinsiList)
+      .catch((error) => console.error("Error loading provinsi:", error))
+      .finally(() => setIsLoadingProvinsi(false));
+  }, []);
 
+  // useEffect untuk kabupaten
+  useEffect(() => {
+    if (selectedProvinsi) {
+      setIsLoadingKabupaten(true);
+      setKabupatenList([]); // Reset kabupaten list
+      setSelectedKabupaten(""); // Reset selected kabupaten
+      setKecamatanList([]); // Reset kecamatan list
+
+      fetchKabupaten(selectedProvinsi)
+        .then(setKabupatenList)
+        .catch((error) => console.error("Error loading kabupaten:", error))
+        .finally(() => setIsLoadingKabupaten(false));
+    }
+  }, [selectedProvinsi]);
+
+  // useEffect untuk kecamatan
+  useEffect(() => {
+    if (selectedKabupaten) {
+      setIsLoadingKecamatan(true);
+      setKecamatanList([]); // Reset kecamatan list
+
+      fetchKecamatan(selectedProvinsi, selectedKabupaten)
+        .then(setKecamatanList)
+        .catch((error) => console.error("Error loading kecamatan:", error))
+        .finally(() => setIsLoadingKecamatan(false));
+    }
+  }, [selectedKabupaten]);
   useEffect(() => {
     fetchProvinsi().then(setProvinsiList);
   }, []);
@@ -60,10 +98,11 @@ export default function RedeemForm() {
       return;
     }
 
+    // Dapatkan nilai dari form
     const fullname = formData.get("fullname")?.trim();
-    const provinsi = formData.get("provinsi")?.trim();
-    const kota = formData.get("kota")?.trim();
-    const kecamatan = formData.get("kecamatan")?.trim();
+    const provinsiId = selectedProvinsi;
+    const kabupatenId = selectedKabupaten;
+    const kecamatanId = formData.get("kecamatan")?.trim();
     const email = formData.get("email")?.trim();
     const phone = formData.get("phone")?.replace(/\D/g, "");
     const source = formData.get("source")?.trim();
@@ -71,11 +110,12 @@ export default function RedeemForm() {
     const foto_kode_unik = formData.get("foto_kode_unik");
     const setuju = formData.get("setuju_syarat");
 
+    // Validasi
     if (
       !fullname ||
-      !provinsi ||
-      !kota ||
-      !kecamatan ||
+      !provinsiId ||
+      !kabupatenId ||
+      !kecamatanId ||
       !email ||
       !phone ||
       !kode_unik ||
@@ -86,6 +126,17 @@ export default function RedeemForm() {
       return;
     }
 
+    // Cari nama wilayah berdasarkan ID
+    const provinsiName =
+      provinsiList.find((p) => p.id == selectedProvinsi)?.name ||
+      selectedProvinsi;
+    const kabupatenName =
+      kabupatenList.find((k) => k.id == selectedKabupaten)?.name ||
+      selectedKabupaten;
+    const kecamatanName =
+      kecamatanList.find((k) => k.id == kecamatanId)?.name || kecamatanId;
+
+    // Validasi email dan phone
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       toast.error("Format email tidak valid.");
@@ -96,21 +147,28 @@ export default function RedeemForm() {
       toast.error("No HP harus 10-15 digit angka.");
       return;
     }
-
+    // Cek jika data masih loading
+    if (isLoadingProvinsi || isLoadingKabupaten || isLoadingKecamatan) {
+      toast.error(
+        "Data wilayah sedang dimuat, silakan coba lagi dalam beberapa saat"
+      );
+      return;
+    }
     setIsSubmitting(true);
 
     try {
       const { error } = await postParticipant({
         fullname,
-        provinsi,
-        kota,
-        kecamatan,
+        provinsi: provinsiName,
+        kota: kabupatenName,
+        kecamatan: kecamatanName,
         kode_unik,
         foto_kode_unik,
         email,
         phone,
         source,
       });
+
       if (error) {
         console.error(error);
         toast.error("Gagal menyimpan data. Silakan coba lagi.");
@@ -154,8 +212,11 @@ export default function RedeemForm() {
             name="provinsi"
             value={selectedProvinsi}
             onChange={(e) => setSelectedProvinsi(e.target.value)}
+            disabled={isLoadingProvinsi}
           >
-            <option value="">Pilih Provinsi</option>
+            <option value="">
+              {isLoadingProvinsi ? "Memuat provinsi..." : "Pilih Provinsi"}
+            </option>
             {provinsiList.map((prov) => (
               <option key={prov.id} value={prov.id}>
                 {prov.name}
@@ -175,8 +236,15 @@ export default function RedeemForm() {
             name="kota"
             value={selectedKabupaten}
             onChange={(e) => setSelectedKabupaten(e.target.value)}
+            disabled={!selectedProvinsi || isLoadingKabupaten}
           >
-            <option value="">Pilih Kabupaten/Kota</option>
+            <option value="">
+              {!selectedProvinsi
+                ? "Pilih provinsi terlebih dahulu"
+                : isLoadingKabupaten
+                ? "Memuat kabupaten..."
+                : "Pilih Kabupaten/Kota"}
+            </option>
             {kabupatenList.map((kab) => (
               <option key={kab.id} value={kab.id}>
                 {kab.name}
@@ -191,8 +259,15 @@ export default function RedeemForm() {
           <select
             className="h-[35px] w-full rounded-sm border bg-white px-[10px]"
             name="kecamatan"
+            disabled={!selectedKabupaten || isLoadingKecamatan}
           >
-            <option value="">Pilih Kecamatan</option>
+            <option value="">
+              {!selectedKabupaten
+                ? "Pilih kabupaten terlebih dahulu"
+                : isLoadingKecamatan
+                ? "Memuat kecamatan..."
+                : "Pilih Kecamatan"}
+            </option>
             {kecamatanList.map((kec) => (
               <option key={kec.id} value={kec.id}>
                 {kec.name}
