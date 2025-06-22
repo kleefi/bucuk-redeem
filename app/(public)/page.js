@@ -3,6 +3,7 @@ import Testimoni from "@/components/common/public/Testimoni";
 import Hero from "@/components/public/Hero";
 import RedeemStep from "@/components/public/RedeemStep";
 import Image from "next/image";
+import Link from "next/link";
 
 export const metadata = {
   title: "Home - Campaign Lorem",
@@ -25,10 +26,54 @@ export default function Homepage() {
         title="Beli Produk"
         className="bg-gradient-to-r from-[#EB86C0] to-[#B772FF] "
       >
-        <div className="w-full h-[160px] bg-[#D9D9D9] rounded-lg" />
-        <div className="w-full h-[160px] bg-[#D9D9D9] rounded-lg" />
-        <div className="w-full h-[160px] bg-[#D9D9D9] rounded-lg" />
-        <div className="w-full h-[160px] bg-[#D9D9D9] rounded-lg" />
+        <div className="w-full h-[160px] bg-white rounded-lg">
+          <Link href="#">
+            <Image
+              src="/assets/images/tokopedia.png"
+              alt="uang"
+              width={430}
+              height={580}
+              className="object-cover max-h-[90%] w-[90%] lg:w-auto rounded-[20px] mx-auto mt-[20px]"
+              priority
+            />
+          </Link>
+        </div>
+        <div className="w-full h-[160px] bg-white rounded-lg">
+          <Link href="#">
+            <Image
+              src="/assets/images/lazada.png"
+              alt="uang"
+              width={430}
+              height={580}
+              className="object-cover max-h-[90%] w-[90%] lg:w-auto rounded-[20px] mx-auto mt-[20px]"
+              priority
+            />
+          </Link>
+        </div>
+        <div className="w-full h-[160px] bg-white rounded-lg">
+          <Link href="#">
+            <Image
+              src="/assets/images/shopee.png"
+              alt="uang"
+              width={430}
+              height={580}
+              className="object-cover max-h-[90%] w-[90%] lg:w-auto rounded-[20px] mx-auto mt-[20px]"
+              priority
+            />
+          </Link>
+        </div>
+        <div className="w-full h-[160px] bg-white rounded-lg">
+          <Link href="#">
+            <Image
+              src="/assets/images/tiktok-shop.png"
+              alt="uang"
+              width={430}
+              height={580}
+              className="object-cover max-h-[90%] w-[90%] lg:w-auto rounded-[20px] mx-auto mt-[20px]"
+              priority
+            />
+          </Link>
+        </div>
       </Card>
       <RedeemStep imgHero="people.png" />
       <Card
