@@ -23,7 +23,7 @@ export default function SyaratKetentuan() {
         title="Beli Produk"
         className="bg-gradient-to-r from-[#EB86C0] to-[#B772FF] "
       >
-        <div className="w-full h-[160px] bg-white rounded-lg">
+        <div className="w-full lg:h-[160px] h-auto bg-white rounded-lg">
           <Link href="#">
             <Image
               src="/assets/images/tokopedia.png"
@@ -35,7 +35,7 @@ export default function SyaratKetentuan() {
             />
           </Link>
         </div>
-        <div className="w-full h-[160px] bg-white rounded-lg">
+        <div className="w-full lg:h-[160px] h-auto bg-white rounded-lg">
           <Link href="#">
             <Image
               src="/assets/images/lazada.png"
@@ -47,7 +47,7 @@ export default function SyaratKetentuan() {
             />
           </Link>
         </div>
-        <div className="w-full h-[160px] bg-white rounded-lg">
+        <div className="w-full lg:h-[160px] h-auto bg-white rounded-lg">
           <Link href="#">
             <Image
               src="/assets/images/shopee.png"
@@ -59,7 +59,7 @@ export default function SyaratKetentuan() {
             />
           </Link>
         </div>
-        <div className="w-full h-[160px] bg-white rounded-lg">
+        <div className="w-full lg:h-[160px] h-auto bg-white rounded-lg">
           <Link href="#">
             <Image
               src="/assets/images/tiktok-shop.png"
