@@ -37,11 +37,6 @@ A simple and modern web application for redeeming promo codes, built with the la
 | Contact     | ✅ Done        |
 | Redeem Code | ⌛ Coming Soon |
 
-Redeem Code :
-
-1. prov,kota, kec pake name
-2. gambar masuk ke database dan storage bucket supabase
-
 ---
 
 ### 🛠️ Dashboard

@@ -107,8 +107,18 @@ export default function RedeemForm() {
     const phone = formData.get("phone")?.replace(/\D/g, "");
     const source = formData.get("source")?.trim();
     const kode_unik = formData.get("kode_unik")?.trim();
-    const foto_kode_unik = formData.get("foto_kode_unik");
     const setuju = formData.get("setuju_syarat");
+    const foto_kode_unik = formData.get("foto_kode_unik");
+
+    // Cari nama wilayah berdasarkan ID
+    const provinsiName =
+      provinsiList.find((p) => p.id == selectedProvinsi)?.name ||
+      selectedProvinsi;
+    const kabupatenName =
+      kabupatenList.find((k) => k.id == selectedKabupaten)?.name ||
+      selectedKabupaten;
+    const kecamatanName =
+      kecamatanList.find((k) => k.id == kecamatanId)?.name || kecamatanId;
 
     // Validasi
     if (
@@ -126,16 +136,6 @@ export default function RedeemForm() {
       return;
     }
 
-    // Cari nama wilayah berdasarkan ID
-    const provinsiName =
-      provinsiList.find((p) => p.id == selectedProvinsi)?.name ||
-      selectedProvinsi;
-    const kabupatenName =
-      kabupatenList.find((k) => k.id == selectedKabupaten)?.name ||
-      selectedKabupaten;
-    const kecamatanName =
-      kecamatanList.find((k) => k.id == kecamatanId)?.name || kecamatanId;
-
     // Validasi email dan phone
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
@@ -152,6 +152,28 @@ export default function RedeemForm() {
       toast.error(
         "Data wilayah sedang dimuat, silakan coba lagi dalam beberapa saat"
       );
+      return;
+    }
+
+    // Validasi gambar
+    if (!foto_kode_unik) {
+      toast.error("Harap upload foto kode unik");
+      return;
+    }
+
+    // Validasi tipe file (hanya image)
+    const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
+    if (!allowedTypes.includes(foto_kode_unik.type)) {
+      toast.error(
+        "Format file tidak valid. Hanya menerima JPEG, JPG, atau PNG"
+      );
+      return;
+    }
+
+    // Validasi ukuran file (max 2MB)
+    const maxSize = 2 * 1024 * 1024; // 2MB
+    if (foto_kode_unik.size > maxSize) {
+      toast.error("Ukuran file terlalu besar. Maksimal 2MB");
       return;
     }
     setIsSubmitting(true);
