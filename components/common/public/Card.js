@@ -1,3 +1,6 @@
+"use client";
+import { motion } from "framer-motion";
+import { scrollUpVariants } from "./Animation";
 export default function Card({
   title,
   subTitle,
@@ -15,7 +18,13 @@ export default function Card({
     6: "lg:grid-cols-6",
   };
   return (
-    <div className={`lg:p-[50px] p-[30px] ${className}`}>
+    <motion.div
+      className={`lg:p-[50px] p-[30px] ${className}`}
+      variants={scrollUpVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.3 }}
+    >
       <h2
         className={`font-montserrat font-bold ${titleColor} text-[24px] text-center mb-[20px]`}
       >
@@ -31,6 +40,6 @@ export default function Card({
       >
         {children}
       </div>
-    </div>
+    </motion.div>
   );
 }

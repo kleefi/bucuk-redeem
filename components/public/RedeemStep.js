@@ -1,8 +1,17 @@
+"use client";
+import { motion } from "framer-motion";
+import { scrollUpVariants } from "@/components/common/public/Animation";
 import Image from "next/image";
 
 export default function RedeemStep({ imgHero }) {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 items-center max-w-[1200px] mx-auto">
+    <motion.div
+      className="grid grid-cols-1 lg:grid-cols-2 items-center max-w-[1200px] mx-auto"
+      variants={scrollUpVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.3 }}
+    >
       <div className="flex items-center justify-center h-full">
         <Image
           src={`/assets/images/${imgHero}`}
@@ -51,6 +60,6 @@ export default function RedeemStep({ imgHero }) {
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

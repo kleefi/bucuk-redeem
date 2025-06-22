@@ -1,9 +1,18 @@
+"use client";
+import { motion } from "framer-motion";
+import { scrollUpVariants } from "@/components/common/public/Animation";
 import Image from "next/image";
 import Button from "./Button";
 
 export default function Testimoni({ cta1, linkCta1, imgHero }) {
   return (
-    <div className="grid lg:grid-cols-[60%_40%] grid-cols-1 max-w-[1200px] mx-auto mt-[100px] lg:p-0 p-[20px]">
+    <motion.div
+      className="grid lg:grid-cols-[60%_40%] grid-cols-1 max-w-[1200px] mx-auto mt-[100px] lg:p-0 p-[20px]"
+      variants={scrollUpVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.3 }}
+    >
       <div>
         <h2 className="font-montserrat font-bold lg:text-[40px] text-[30px] pb-[20px]">
           Kata pemenang periode <span className="text-[#EB86C0]">2024</span>
@@ -46,6 +55,6 @@ export default function Testimoni({ cta1, linkCta1, imgHero }) {
           priority
         />
       </div>
-    </div>
+    </motion.div>
   );
 }
