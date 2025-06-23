@@ -23,8 +23,7 @@ export default function LoginForm() {
     try {
       const res = await signIn(email, password);
       toast.success("Login berhasil!");
-      // redirect ke path sebelumnya
-      router.push(redirectedFrom);
+      setTimeout(() => router.push(redirectedFrom), 100);
     } catch (err) {
       toast.error(err.message || "Gagal login.");
     } finally {
