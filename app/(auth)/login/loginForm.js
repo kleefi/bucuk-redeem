@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { signIn } from "@/lib/api/auth";
 import toast from "react-hot-toast";
 
@@ -12,9 +12,8 @@ export default function LoginForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const router = useRouter();
-  const searchParams = useSearchParams();
 
-  const redirectedFrom = searchParams.get("redirectedFrom") || "/dashboard";
+  const redirectedTo = "/dashboard";
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -23,7 +22,7 @@ export default function LoginForm() {
     try {
       const res = await signIn(email, password);
       toast.success("Login berhasil!");
-      setTimeout(() => router.push(redirectedFrom), 100);
+      setTimeout(() => router.push(redirectedTo), 100);
     } catch (err) {
       toast.error(err.message || "Gagal login.");
     } finally {
