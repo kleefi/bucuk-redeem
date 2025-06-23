@@ -1,4 +1,5 @@
 import "../globals.css";
+import { Toaster } from "react-hot-toast";
 import { Poppins, Montserrat } from "next/font/google";
 export default function AdminLayout({ children }) {
   return (
@@ -8,6 +9,7 @@ export default function AdminLayout({ children }) {
 
         <div className="flex w-full items-center justify-center bg-white p-8 lg:w-1/2">
           {children}
+          <Toaster position="top-center" reverseOrder={false} />
         </div>
       </body>
     </html>
