@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { signIn } from "@/lib/api/auth";
+import { logIn } from "@/lib/api/auth";
 import toast from "react-hot-toast";
 
 export default function LoginForm() {
@@ -20,7 +20,7 @@ export default function LoginForm() {
     setIsSubmitting(true);
 
     try {
-      const res = await signIn(email, password);
+      const res = await logIn(email, password);
       toast.success("Login berhasil!");
       setTimeout(() => router.push(redirectedTo), 100);
     } catch (err) {

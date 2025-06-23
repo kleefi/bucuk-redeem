@@ -2,12 +2,12 @@
 import Link from "next/link";
 import { supabase } from "@/lib/supabase/supabaseClient";
 import { useRouter } from "next/navigation";
+import { logOut } from "@/lib/api/auth";
 export default function Header() {
   const router = useRouter();
 
   const handleLogout = async () => {
-    await supabase.auth.signOut();
-    router.push("/login");
+    await logOut(router);
   };
   return (
     <header className="bg-red-500 text-center grid grid-cols-[30%_70%]">
