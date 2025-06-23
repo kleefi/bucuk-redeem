@@ -1,6 +1,14 @@
+"use client";
 import Link from "next/link";
-
+import { supabase } from "@/lib/supabase/supabaseClient";
+import { useRouter } from "next/navigation";
 export default function Header() {
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    router.push("/login");
+  };
   return (
     <header className="bg-red-500 text-center grid grid-cols-[30%_70%]">
       <h1>Ini logo</h1>
@@ -27,7 +35,9 @@ export default function Header() {
           <Link href="#">Settings</Link>
         </li>
         <li>
-          <Link href="#">Logout</Link>
+          <button className="cursor-pointer" onClick={handleLogout}>
+            Logout
+          </button>
         </li>
       </ul>
     </header>
