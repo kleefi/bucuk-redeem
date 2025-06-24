@@ -28,14 +28,14 @@ A simple and modern web application for redeeming promo codes, built with the la
 
 ### 🌐 User Pages
 
-| Page        | Status         |
-| ----------- | -------------- |
-| Homepage    | ✅ Done        |
-| About       | ✅ Done        |
-| S&K (Terms) | ✅ Done        |
-| FAQ         | ✅ Done        |
-| Contact     | ✅ Done        |
-| Redeem Code | ⌛ Coming Soon |
+| Page        | Status  |
+| ----------- | ------- |
+| Homepage    | ✅ Done |
+| About       | ✅ Done |
+| S&K (Terms) | ✅ Done |
+| FAQ         | ✅ Done |
+| Contact     | ✅ Done |
+| Redeem Code | ✅ Done |
 
 ---
 
